@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aakanksha 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8a0a0;
+    --blush: #f5d0d0;
+    --deep: #2a1a1a;
+    --cream: #fdf6f0;
+    --gold: #c9a96e;
+    --muted: #8a6a6a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 70% at 50% 40%, #fce4e4 0%, #fdf6f0 60%, #f0e8e0 100%);
+  }
+
+  .petals-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -40px;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg) translateX(0); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    animation: fadeUp 1.4s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .for-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 200;
+    font-size: 0.75rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    animation: fadeUp 1.4s 0.2s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4.5rem, 14vw, 11rem);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--deep);
+    letter-spacing: -0.02em;
+    animation: fadeUp 1.4s 0.4s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--muted);
+    margin-top: 1.5rem;
+    animation: fadeUp 1.4s 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeUp 2s 1.5s ease forwards;
+    opacity: 0;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: growLine 1.5s 2s ease forwards infinite;
+  }
+
+  @keyframes growLine {
+    0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+  }
+
+  /* ── SONG SECTION ── */
+  .song-section {
+    padding: 5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(180deg, var(--cream) 0%, #fce8e8 50%, var(--cream) 100%);
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--deep);
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .spotify-embed {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(200, 100, 100, 0.15);
+    width: 100%;
+    max-width: 500px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .spotify-embed:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 70px rgba(200, 100, 100, 0.22);
+  }
+
+  /* ── GALLERY ── */
+  .gallery-section {
+    padding: 5rem 2rem 6rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    aspect-ratio: 3/4;
+    background: var(--blush);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+    cursor: pointer;
+  }
+
+  .gallery-item:nth-child(3n+2) { aspect-ratio: 4/5; }
+  .gallery-item:nth-child(5n+1) { aspect-ratio: 1/1; }
+
+  .gallery-item:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.14);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.05);
+  }
+
+  .gallery-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(42,26,26,0.35) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gallery-item:hover .overlay {
+    opacity: 1;
+  }
+
+  /* large items */
+  .gallery-item.large {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+  }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 10, 10, 0.92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox.active { display: flex; }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 88vh;
+    border-radius: 10px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    animation: popIn 0.3s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.8rem;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    background: none;
+    border: none;
+    line-height: 1;
+  }
+
+  .lightbox-close:hover { opacity: 1; }
+
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    backdrop-filter: blur(4px);
+  }
+
+  .lightbox-nav:hover { background: rgba(255,255,255,0.22); }
+  .lightbox-prev { left: 1.5rem; }
+  .lightbox-next { right: 1.5rem; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    background: var(--deep);
+    color: rgba(255,255,255,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232, 160, 160, 0.12) 0%, transparent 70%);
+  }
+
+  .footer-heart {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    animation: heartbeat 1.8s ease infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.15); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.1); }
+    56%       { transform: scale(1); }
+  }
+
+  .footer-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+
+  .footer-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    opacity: 0.7;
+  }
+
+  /* Fade-in on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .gallery-item.large { grid-column: span 1; aspect-ratio: 3/4; }
+    .lightbox-prev { left: 0.5rem; }
+    .lightbox-next { right: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PETALS -->
+<div class="petals-container" id="petals"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="for-label">made with love, for</p>
+    <h1 class="hero-name">Aakan<em>ksha</em></h1>
+    <p class="hero-tagline">every photo, every song — all for you 🌸</p>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SONG -->
+<section class="song-section">
+  <p class="section-label reveal">our song</p>
+  <h2 class="section-title reveal">The one that reminds me of you</h2>
+  <div class="spotify-embed reveal">
+    <iframe
+      src="https://open.spotify.com/embed/track/5KNuHsIeFtD0oukst77hBi?utm_source=generator&theme=0"
+      width="100%"
+      height="152"
+      frameBorder="0"
+      allowfullscreen=""
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+      style="border-radius:20px;">
+    </iframe>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="gallery-header reveal">
+    <p class="section-label">memories</p>
+    <h2 class="section-title">My favourite pictures of you</h2>
+  </div>
+  <div class="gallery-grid" id="gallery">
+    <!-- js will populate -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span class="footer-heart">♥</span>
+  <p class="footer-quote">"You are my today and all of my tomorrows."</p>
+  <p class="footer-sub">Always & forever — Aakanksha</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-nav lightbox-prev" onclick="changePhoto(-1)">‹</button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="changePhoto(1)">›</button>
+</div>
+
+<script>
+  // ── PETALS ──
+  const petalEmojis = ['🌸','🌺','🌷','✿','❀'];
+  const container = document.getElementById('petals');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.fontSize = (0.8 + Math.random() * 1) + 'rem';
+    container.appendChild(p);
+  }
+
+  // ── GALLERY ──
+  const photos = [
+    'https://i.ibb.co/DgKKWh4y/image.jpg',
+    'https://i.ibb.co/ynBD3yqC/image.jpg',
+    'https://i.ibb.co/FbyXpqbQ/image.jpg',
+    'https://i.ibb.co/KjqDvbg3/image.jpg',
+    'https://i.ibb.co/kYKn6WR/image.jpg',
+    'https://i.ibb.co/99zDHX5J/image.jpg',
+    'https://i.ibb.co/WvjjhpSG/image.jpg',
+    'https://i.ibb.co/7NdH4w3z/image.jpg',
+    'https://i.ibb.co/qFJwhpyF/image.jpg',
+    'https://i.ibb.co/PsHcv5kd/image.jpg',
+    'https://i.ibb.co/whkCLdw9/image.jpg',
+    'https://i.ibb.co/gFbcxR4R/image.jpg',
+    'https://i.ibb.co/VWctHf4G/image.jpg',
+    'https://i.ibb.co/JR4ZytgZ/image.jpg',
+    'https://i.ibb.co/RTtRMQbj/image.jpg',
+    'https://i.ibb.co/xS7XKRFb/image.jpg',
+    'https://i.ibb.co/rSjgMjw/image.jpg',
+    'https://i.ibb.co/mFM39H9V/image.jpg',
+    'https://i.ibb.co/Z1t9ZDcc/image.jpg',
+    'https://i.ibb.co/BKw4Gs7j/image.jpg',
+    'https://i.ibb.co/RGXyvRSb/image.jpg',
+  ];
+
+  const uniquePhotos = [...new Set(photos)];
+  const gallery = document.getElementById('gallery');
+
+  uniquePhotos.forEach((src, i) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item reveal' + (i === 0 || i === 7 ? ' large' : '');
+    item.innerHTML = `
+      <img src="${src}" alt="Aakanksha photo ${i+1}" loading="lazy" onerror="this.parentElement.style.display='none'">
+      <div class="overlay"></div>
+    `;
+    item.addEventListener('click', () => openLightbox(i));
+    gallery.appendChild(item);
+  });
+
+  // ── LIGHTBOX ──
+  let currentIndex = 0;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    document.getElementById('lightbox-img').src = uniquePhotos[index];
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function changePhoto(dir) {
+    currentIndex = (currentIndex + dir + uniquePhotos.length) % uniquePhotos.length;
+    const img = document.getElementById('lightbox-img');
+    img.style.opacity = 0;
+    setTimeout(() => {
+      img.src = uniquePhotos[currentIndex];
+      img.style.opacity = 1;
+    }, 150);
+  }
+
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') changePhoto(1);
+    if (e.key === 'ArrowLeft') changePhoto(-1);
+  });
+
+  document.getElementById('lightbox-img').style.transition = 'opacity 0.15s ease';
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
